@@ -109,11 +109,20 @@ no new Harbor adapter.
 
 ## Slaygent reviewer experiment
 
-The baseline used agent revision `115dfcb34e2f9f06af8d8506cf50dad5e26602e0`.
-The reviewer version is on `slaygent-reviewer`. Both runs used the sibling
-`agent_evals` checkout at `5213e9b35284f18a83ce5023fb1849087b8b3e84`,
-Harbor 0.24.0, and the `gpt-5.6-luna` deployment. Start Docker Desktop and use
-your own UNC credentials in the local `.env`.
+For my final project, I explored whether introducing a specialized reviewer
+into Slaygent would improve its performance on small programming tasks.
+I compared the original implementation of Slaygent with a modified version
+in which a reviewer evaluates the coder's initial solution and provides
+feedback for revision.
+
+### Reproducing the experiment
+- Baseline revision: `115dfcb34e2f9f06af8d8506cf50dad5e26602e0`
+- Reviewer branch: `slaygent-reviewer`
+- `agent_evals` revision: `5213e9b35284f18a83ce5023fb1849087b8b3e84`
+- Harbor version: `0.24.0`
+- Model: `gpt-5.6-luna`
+
+Start Docker Desktop and configure your UNC credentials in the local `.env`.
 
 From the root of `590_agents`, on the baseline revision, run:
 
@@ -133,18 +142,24 @@ make -C ../agent_evals agent AGENT=lucykgood_slaygent TASKS="$TASKS" \
   MODEL=openai/gpt-5.6-luna ENV_FILE=../590_agents/.env \
   ARGS='--ae AGENTS590_ATIF_PATH=/logs/agent/trajectory.json --ae AGENTS590_SLAYGENT_REVIEW=1'
 ```
+ 
+### Evaluation
+Both versions were given up to ten model requests to complete an initial
+solution. The reviewer version added one read-only review request and up
+to three additional requests for revision. Rather than imposing a fixed
+token budget, I used identical time limits for both versions: 120 seconds
+for eight tasks and 180 seconds for the two Git tasks. I measured task success using Harbor's automated verifiers, runtime using
+Harbor's agent execution timestamps, and total input and output tokens
+across all phases.
 
-A task passed when its Harbor verifier awarded 1. Both runs used the same
-per-task agent timeouts, 120 seconds for eight tasks and 180 seconds for the two
-Git tasks. The draft phase allowed up to ten model requests. The reviewer
-version added one read-only review call and up to three requests for revision.
-We measured actual input and output tokens across all phases and used Harbor's
-agent execution timestamps for runtime. The experiment used a wall-clock
-limit in place of the fixed token budget proposed initially.
+### Results
+Both versions passed nine of the ten tasks. Introducing the reviewer
+increased median runtime from 6.88 to 11.06 seconds and total token
+consumption by approximately 69%. Further investigation of a failed Git task led me to explore how the
+information available to the reviewer affects its ability to identify
+mistakes.
 
-The baseline and reviewer runs each passed 9 of 10 tasks. The
-[comparison CSV](reviewer-comparison.csv) records rewards, agent times, token
-totals, and trial paths relative to `agent_evals/jobs/`. See also the
-[rebase trace excerpt](reviewer-rebase-trace.txt) and the
-[Git-status follow-up](reviewer-git-status-followup.json), which records the
-fixed-draft inputs, six reviewer responses, and scores.
+### Supporting materials:
+- [comparison CSV:](reviewer-comparison.csv) Per-task rewards, runtimes, token totals, and trial paths relative to `agent_evals/jobs/`. 
+- [Rebase trace excerpt:](reviewer-rebase-trace.txt) Execution trace from the failed Git rebase task.
+- [Git-status follow-up:](reviewer-git-status-followup.json) Fixed-draft inputs, six reviewer responses, and scores.
