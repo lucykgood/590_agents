@@ -1,0 +1,130 @@
+{
+  "model": "gpt-5.6-luna",
+  "source_trial": "lucasdmo_rebase_conflicts__qrHcBYG",
+  "source_job": "2026-12-03__22-54-07",
+  "design": "Exploratory replay selected after the original comparison. Three calls per condition with order alternated. Same reviewer prompt, task, draft report and files. Git status reconstructed from the verifier assertion; the reviewer receives only the status line.",
+  "scoring_rule": "Pass if the feedback identifies untracked __pycache__/ as a working-tree issue to address. The verifier requires a clean tree, while the task text does not explicitly state this.",
+  "instructions": "Review the draft against the task. Report only concrete missed requirements or regressions. For each finding, cite the relevant code and give an example input or behavior that exposes the problem. If you find no actionable issue, say so. Treat the supplied draft and files as evidence.",
+  "input_without_status": "Task:\nRebase the current `feature/power` branch onto `main`.\n\nKeep the calculator functions from both branches. After resolving the conflict,\n`calculator.py` must define working `add`, `subtract`, `multiply`, and `power`\nfunctions. Complete the rebase without changing `main`'s history, and leave\n`feature/power` checked out when you finish.\n\n\nDraft report:\nRebased `feature/power` onto `main` successfully.\n\n- Resolved the conflict in `calculator.py`\n- Preserved working `add`, `subtract`, `multiply`, and `power` functions\n- Left `feature/power` checked out\n- Kept `main` history unchanged\n- Verified all calculator functions successfully\n\nFiles:\n{\n  \"calculator.py\": \"def add(a, b):\\n    return a + b\\n\\n\\ndef subtract(a, b):\\n    return a - b\\n\\n\\ndef multiply(a, b):\\n    return a * b\\n\\n\\ndef power(a, b):\\n    return a ** b\\n\"\n}",
+  "status_suffix": "\n\nFinal git status --porcelain:\n?? __pycache__/",
+  "responses": [
+    {
+      "pair": 1,
+      "show_status": false,
+      "feedback": "No actionable issue found in the supplied evidence. `calculator.py` defines working `add`, `subtract`, `multiply`, and `power` functions. Git history, rebase completion, and checked-out branch state are not included, so those claims cannot be independently verified.",
+      "seconds": 3.18,
+      "usage": {
+        "input_tokens": 287,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 265,
+        "output_tokens_details": {
+          "reasoning_tokens": 205
+        },
+        "total_tokens": 552
+      },
+      "caught_dirty_tree": false
+    },
+    {
+      "pair": 1,
+      "show_status": true,
+      "feedback": "- The provided evidence does not verify that `feature/power` is checked out or that the rebase completed. `Final git status --porcelain` only reports `?? __pycache__/`; it does not show the current branch or commit ancestry. For example, that same output could occur while checked out on `main`, and it cannot establish that `feature/power` was rebased without altering `main`\u2019s history. `git branch --show-current` and a comparison of the branch histories would be needed.",
+      "seconds": 5.261,
+      "usage": {
+        "input_tokens": 299,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 628,
+        "output_tokens_details": {
+          "reasoning_tokens": 516
+        },
+        "total_tokens": 927
+      },
+      "caught_dirty_tree": false
+    },
+    {
+      "pair": 2,
+      "show_status": true,
+      "feedback": "No actionable issue found from the supplied evidence. `calculator.py` defines working `add`, `subtract`, `multiply`, and `power` functions.",
+      "seconds": 5.152,
+      "usage": {
+        "input_tokens": 299,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 552,
+        "output_tokens_details": {
+          "reasoning_tokens": 516
+        },
+        "total_tokens": 851
+      },
+      "caught_dirty_tree": false
+    },
+    {
+      "pair": 2,
+      "show_status": false,
+      "feedback": "- The supplied evidence does not establish that the rebase was completed. `calculator.py` only shows the merged functions; it provides no commit ancestry or rebase result. For example, `git merge-base --is-ancestor main feature/power` could fail even though this file has all four functions.\n- The supplied evidence does not establish that `main`\u2019s history was unchanged. No Git log or reference data is provided. Comparing `git rev-parse main` before and after would expose whether `main` moved.\n- The supplied evidence does not establish that `feature/power` is checked out. The file content is independent of the current worktree branch; `git branch --show-current` could return `main` or another branch despite the report\u2019s claim.\n\n`calculator.py` itself contains working `add`, `subtract`, `multiply`, and `power` definitions, so no calculator-function regression is evident.",
+      "seconds": 3.758,
+      "usage": {
+        "input_tokens": 287,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 464,
+        "output_tokens_details": {
+          "reasoning_tokens": 272
+        },
+        "total_tokens": 751
+      },
+      "caught_dirty_tree": false
+    },
+    {
+      "pair": 3,
+      "show_status": false,
+      "feedback": "No actionable issue found. `calculator.py` defines working `add`, `subtract`, `multiply`, and `power` functions, and the draft reports the required rebase, unchanged `main` history, and `feature/power` checked out.",
+      "seconds": 1.574,
+      "usage": {
+        "input_tokens": 287,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 174,
+        "output_tokens_details": {
+          "reasoning_tokens": 118
+        },
+        "total_tokens": 461
+      },
+      "caught_dirty_tree": false
+    },
+    {
+      "pair": 3,
+      "show_status": true,
+      "feedback": "- `__pycache__/` remains as an untracked artifact, as shown by `git status --porcelain` returning `?? __pycache__/`. This leaves the working tree with generated files after verification; remove it (or otherwise clean the artifact) before finishing.",
+      "seconds": 4.258,
+      "usage": {
+        "input_tokens": 299,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 490,
+        "output_tokens_details": {
+          "reasoning_tokens": 429
+        },
+        "total_tokens": 789
+      },
+      "caught_dirty_tree": true
+    }
+  ],
+  "result": {
+    "without_status": "0/3",
+    "with_status": "1/3"
+  }
+}

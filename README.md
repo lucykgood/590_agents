@@ -106,3 +106,45 @@ virtual environment, and invokes `python -m agents590 <agent> -i <instruction>`.
 Credentials are read from the explicit environment file on the host and passed
 as process environment values; the file itself is not uploaded. New agents need
 no new Harbor adapter.
+
+## Slaygent reviewer experiment
+
+The baseline used agent revision `115dfcb34e2f9f06af8d8506cf50dad5e26602e0`.
+The reviewer version is on `slaygent-reviewer`. Both runs used the sibling
+`agent_evals` checkout at `5213e9b35284f18a83ce5023fb1849087b8b3e84`,
+Harbor 0.24.0, and the `gpt-5.6-luna` deployment. Start Docker Desktop and use
+your own UNC credentials in the local `.env`.
+
+From the root of `590_agents`, on the baseline revision, run:
+
+```sh
+TASKS='lucykgood_parse_numbers yitsui_add-input-validation leoa_snake-to-camel yewons_update_resource_path annabel9_remove_trailing_whitespace lucykgood_default_param calebhan_module_docstring kgbro_code_docstrings lucasdmo_feature_merge lucasdmo_rebase_conflicts'
+
+make -C ../agent_evals agent AGENT=lucykgood_slaygent TASKS="$TASKS" \
+  MODEL=openai/gpt-5.6-luna ENV_FILE=../590_agents/.env \
+  ARGS='--ae AGENTS590_ATIF_PATH=/logs/agent/trajectory.json'
+```
+
+After the baseline job finishes, switch the agent checkout to
+`slaygent-reviewer` and run this in the same shell with the same `TASKS`:
+
+```sh
+make -C ../agent_evals agent AGENT=lucykgood_slaygent TASKS="$TASKS" \
+  MODEL=openai/gpt-5.6-luna ENV_FILE=../590_agents/.env \
+  ARGS='--ae AGENTS590_ATIF_PATH=/logs/agent/trajectory.json --ae AGENTS590_SLAYGENT_REVIEW=1'
+```
+
+A task passed when its Harbor verifier awarded 1. Both runs used the same
+per-task agent timeouts, 120 seconds for eight tasks and 180 seconds for the two
+Git tasks. The draft phase allowed up to ten model requests. The reviewer
+version added one read-only review call and up to three requests for revision.
+We measured actual input and output tokens across all phases and used Harbor's
+agent execution timestamps for runtime. The experiment used a wall-clock
+limit in place of the fixed token budget proposed initially.
+
+The baseline and reviewer runs each passed 9 of 10 tasks. The
+[comparison CSV](reviewer-comparison.csv) records rewards, agent times, token
+totals, and trial paths relative to `agent_evals/jobs/`. See also the
+[rebase trace excerpt](reviewer-rebase-trace.txt) and the
+[Git-status follow-up](reviewer-git-status-followup.json), which records the
+fixed-draft inputs, six reviewer responses, and scores.

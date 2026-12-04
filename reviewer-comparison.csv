@@ -1,0 +1,11 @@
+task,baseline_reward,baseline_agent_seconds,baseline_total_tokens,baseline_trial_result_under_jobs,baseline_exception,reviewer_reward,reviewer_agent_seconds,reviewer_total_tokens,reviewer_trial_result_under_jobs,reviewer_exception
+annabel9_remove_trailing_whitespace,1.0,5.594377,1056,2026-12-03__22-25-29/annabel9_remove_trailing_whitesp__5o753rX/result.json,False,1.0,10.265825,1942,2026-12-03__22-54-07/annabel9_remove_trailing_whitesp__95WV8g6/result.json,False
+calebhan_module_docstring,1.0,6.653495,2203,2026-12-03__22-25-29/calebhan_module_docstring__2Mc4NRg/result.json,False,1.0,11.190317,4280,2026-12-03__22-54-07/calebhan_module_docstring__VXWPeth/result.json,False
+kgbro_code_docstrings,1.0,7.116282,1668,2026-12-03__22-25-29/kgbro_code_docstrings__4Rprwgo/result.json,False,1.0,9.875223,3237,2026-12-03__22-54-07/kgbro_code_docstrings__n3nMsdZ/result.json,False
+leoa_snake-to-camel,0.0,5.93486,2123,2026-12-03__22-25-29/leoa_snake-to-camel__nj99rVK/result.json,False,1.0,11.590047,3544,2026-12-03__22-54-07/leoa_snake-to-camel__meearKZ/result.json,False
+lucasdmo_feature_merge,1.0,5.736514,1518,2026-12-03__22-25-29/lucasdmo_feature_merge__35PcSUj/result.json,False,1.0,10.939516,2973,2026-12-03__22-54-07/lucasdmo_feature_merge__XwGBv4G/result.json,False
+lucasdmo_rebase_conflicts,1.0,9.240818,4303,2026-12-03__22-25-29/lucasdmo_rebase_conflicts__v4c6HBj/result.json,False,0.0,13.225459,6466,2026-12-03__22-54-07/lucasdmo_rebase_conflicts__qrHcBYG/result.json,False
+lucykgood_default_param,1.0,5.372661,1094,2026-12-03__22-25-29/lucykgood_default_param__p9wDqqQ/result.json,False,1.0,8.721279,2012,2026-12-03__22-54-07/lucykgood_default_param__3dpiKiE/result.json,False
+lucykgood_parse_numbers,1.0,9.190103,3258,2026-12-03__22-25-29/lucykgood_parse_numbers__VYWJkwb/result.json,False,1.0,12.293929,3763,2026-12-03__22-54-07/lucykgood_parse_numbers__hj4bGfW/result.json,False
+yewons_update_resource_path,1.0,8.137548,3372,2026-12-03__22-25-29/yewons_update_resource_path__JSauP6z/result.json,False,1.0,12.137825,6555,2026-12-03__22-54-07/yewons_update_resource_path__M7cQEJG/result.json,False
+yitsui_add-input-validation,1.0,9.156556,1668,2026-12-03__22-25-29/yitsui_add-input-validation__bscUDc5/result.json,False,1.0,8.938591,2882,2026-12-03__22-54-07/yitsui_add-input-validation__65BwYLA/result.json,False

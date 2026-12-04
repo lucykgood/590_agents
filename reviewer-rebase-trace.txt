@@ -1,0 +1,30 @@
+Slaygent reviewer run on lucasdmo_rebase_conflicts
+Harbor job: 2026-12-03__22-54-07
+Trial: lucasdmo_rebase_conflicts__qrHcBYG
+
+Coder smoke test (excerpt from agent/trajectory.json)
+----------------------------------------------------
+python - <<'PY'
+from calculator import add, subtract, multiply, power
+assert add(2, 3) == 5
+assert subtract(5, 2) == 3
+assert multiply(4, 3) == 12
+assert power(2, 4) == 16
+print('calculator functions verified')
+PY
+
+Reviewer response (agent/trajectory.json)
+----------------------------------------
+No actionable issue found. `calculator.py` defines working `add`, `subtract`,
+`multiply`, and `power` functions, and the draft reports the required rebase and
+branch state.
+
+Verifier failure (verifier/test-stdout.txt)
+-------------------------------------------
+>       assert not git("status", "--porcelain")
+E       AssertionError: assert not '?? __pycache__/'
+
+The import generated a bytecode cache. The reviewer saw the source snapshot
+and coder summary. Its input contained no final Git status. The verifier
+checked for a clean working tree, a condition the task text did not state
+explicitly.
